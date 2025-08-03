@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CÓDIGO GLITCH</title>
+    <style>
+        :root {
+            --glitch-green: #00ff41;
+            --matrix-black: #0a0a0a;
+            --error-red: #ff0038;
+            --hacker-yellow: #f5f500;
+            --terminal-blue: #0088ff;
+        }
+
+        body {
+            background-color: var(--matrix-black);
+            color: var(--glitch-green);
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid var(--glitch-green);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--glitch-green);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        h1::before {
+            content: ">";
+            position: absolute;
+            left: -30px;
+            animation: blink 1s infinite;
+        }
+
+        .character-card {
+            border: 1px solid var(--glitch-green);
+            padding: 20px;
+            margin: 30px 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-card::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--glitch-green), var(--terminal-blue), var(--error-red), var(--hacker-yellow));
+            z-index: -1;
+            filter: blur(5px);
+            opacity: 0.5;
+        }
+
+        .character-image {
+            float: left;
+            margin-right: 20px;
+            width: 150px;
+            height: 150px;
+            border: 1px solid var(--glitch-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .quiz-container {
+            border: 1px solid var(--glitch-green);
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed var(--glitch-green);
+        }
+
+        .options {
+            margin: 15px 0;
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            background-color: rgba(10, 10, 10, 0.7);
+            border: 1px solid var(--glitch-green);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background-color: var(--glitch-green);
+            color: var(--matrix-black);
+        }
+
+        button {
+            background-color: var(--matrix-black);
+            color: var(--glitch-green);
+            border: 1px solid var(--glitch-green);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            margin: 10px 0;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--glitch-green);
+            color: var(--matrix-black);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            display: none;
+        }
+
+        .correct {
+            border-color: var(--glitch-green);
+            background-color: rgba(0, 255, 65, 0.1);
+        }
+
+        .incorrect {
+            border-color: var(--error-red);
+            background-color: rgba(255, 0, 56, 0.1);
+        }
+
+        .glitch-effect {
+            position: relative;
+        }
+
+        .glitch-effect::before, .glitch-effect::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-effect::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--error-red);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+
+        .glitch-effect::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--terminal-blue);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim-2 2s infinite linear alternate-reverse;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes glitch-anim-1 {
+            0% { clip: rect(32px, 9999px, 78px, 0); }
+            10% { clip: rect(13px, 9999px, 43px, 0); }
+            20% { clip: rect(45px, 9999px, 32px, 0); }
+            30% { clip: rect(31px, 9999px, 94px, 0); }
+            40% { clip: rect(88px, 9999px, 98px, 0); }
+            50% { clip: rect(9px, 9999px, 98px, 0); }
+            60% { clip: rect(37px, 9999px, 17px, 0); }
+            70% { clip: rect(77px, 9999px, 34px, 0); }
+            80% { clip: rect(55px, 9999px, 49px, 0); }
+            90% { clip: rect(10px, 9999px, 2px, 0); }
+            100% { clip: rect(35px, 9999px, 53px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(94px, 9999px, 99px, 0); }
+            10% { clip: rect(69px, 9999px, 45px, 0); }
+            20% { clip: rect(32px, 9999px, 8px, 0); }
+            30% { clip: rect(86px, 9999px, 5px, 0); }
+            40% { clip: rect(91px, 9999px, 62px, 0); }
+            50% { clip: rect(7px, 9999px, 75px, 0); }
+            60% { clip: rect(79px, 9999px, 6px, 0); }
+            70% { clip: rect(20px, 9999px, 63px, 0); }
+            80% { clip: rect(9px, 9999px, 18px, 0); }
+            90% { clip: rect(76px, 9999px, 8px, 0); }
+            100% { clip: rect(22px, 9999px, 70px, 0); }
+        }
+
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .terminal-output {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glitch-green);
+            padding: 15px;
+            margin: 20px 0;
+            min-height: 100px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .terminal-output p {
+            margin: 5px 0;
+        }
+
+        .terminal-output p.system {
+            color: var(--terminal-blue);
+        }
+
+        .terminal-output p.error {
+            color: var(--error-red);
+        }
+
+        .terminal-output p.success {
+            color: var(--glitch-green);
+        }
+
+        .typewriter {
+            border-right: 2px solid var(--glitch-green);
+            animation: blink 1s step-end infinite;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--glitch-green);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 768px) {
+            .character-image {
+                float: none;
+                margin: 0 auto 20px;
+                display: block;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="matrix" class="matrix-rain"></canvas>
+    
+    <div class="container">
+        <header>
+            <h1 class="glitch-effect" data-text="CÓDIGO GLITCH">CÓDIGO GLITCH</h1>
+            <p>Jogos de realidade virtual estão matando jogadores. Vetores Java inseridos nos avatares causam picos neurológicos fatais.</p>
+            <p>Mergulhe no mundo digital, extraia os vetores e limpe o código antes que novos corpos caiam.</p>
+        </header>
+
+        <div class="character-card">
+            <div class="character-image">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/72d1a9a9-a44c-4b0b-a4b5-fd60507ea4e0.png" alt="Liam - Ex-desenvolvedor de VR com olhos cansados, usando um terno desleixado e óculos de realidade virtual pendurados no pescoço. Fundo de código digital verde" />
+            </div>
+            <h2>Liam – Ex-desenvolvedor de VR</h2>
+            <p>Caçador de falhas mortais</p>
+            <p>Era um dos principais engenheiros da NeuralVR até descobrir os bugs que estavam matando jogadores. Agora trabalha na sombra, caçando e eliminando vetores corruptos antes que possam causar mais danos.</p>
+            <p>"Cada vetor que corrigimos é uma vida salva."</p>
+            <div class="terminal-output">
+                <p class="system">Sistema: Carregando perfil de Liam...</p>
+                <p class="success">> Habilidades confirmadas: Java avançado, análise de vetores, depuração neural</p>
+                <p class="system">> Nível de acesso: Ômega</p>
+                <p class="error">> AVISO: Arquivos restritos detectados</p>
+            </div>
+        </div>
+
+        <div class="quiz-container">
+            <h2>DESAFIO DOS VETORES</h2>
+            <p>Responda corretamente para desativar os vetores mortais no sistema:</p>
+            
+            <div id="quiz"></div>
+            
+            <button id="submit">VERIFICAR CÓDIGO</button>
+            <button id="next" style="display: none;">PRÓXIMO VETOR</button>
+            
+            <div id="result" class="result"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Sistema NeuralVR - Acesso não autorizado é punível por lei</p>
+    </footer>
+
+    <script>
+        // Matrix rain effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ff41';
+            ctx.font = fontSize + 'px monospace';
+            
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 33);
+
+        // Quiz logic
+        const quizData = [
+            {
+                question: "Como você inicializa um vetor em Java com tamanho 5?",
+                options: [
+                    "int[] vetor = new int[5];",
+                    "int vetor[5];",
+                    "int[] vetor = {5};",
+                    "Array(5).newInt();"
+                ],
+                answer: 0,
+                explanation: "Em Java, vetores são inicializados usando 'new tipo[tamanho]'. A opção correta cria um vetor de inteiros com 5 posições."
+            },
+            {
+                question: "Qual comando acessa o terceiro elemento de um vetor chamado 'dados'?",
+                options: [
+                    "dados.get(3);",
+                    "dados[2];",
+                    "dados.3;",
+                    "dados(3);"
+                ],
+                answer: 1,
+                explanation: "Em Java, os índices do vetor começam em 0, então o terceiro elemento está na posição 2."
+            },
+            {
+                question: "Como copiar os valores de um vetor 'original' para um novo vetor?",
+                options: [
+                    "int[] copia = original.clone();",
+                    "int[] copia = Arrays.copy(original);",
+                    "int[] copia = original;",
+                    "int[] copia = new int[original];"
+                ],
+                answer: 0,
+                explanation: "O método clone() cria uma cópia superficial do vetor. A atribuição direta (opção 3) apenas cria uma nova referência para o mesmo vetor."
+            },
+            {
+                question: "Qual a saída deste código?\nint[] nums = {1, 2, 3};\nSystem.out.println(nums.length);",
+                options: [
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                ],
+                answer: 2,
+                explanation: "A propriedade length retorna o número de elementos no vetor, que neste caso é 3."
+            },
+            {
+                question: "O que acontece se tentar acessar nums[5] em um vetor de tamanho 5?",
+                options: [
+                    "Retorna 0",
+                    "Retorna null",
+                    "Lança ArrayIndexOutOfBoundsException",
+                    "Retorna o último elemento"
+                ],
+                answer: 2,
+                explanation: "Em Java, tentar acessar um índice fora dos limites do vetor resulta em ArrayIndexOutOfBoundsException."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        const quizElement = document.getElementById('quiz');
+        const submitButton = document.getElementById('submit');
+        const nextButton = document.getElementById('next');
+        const resultElement = document.getElementById('result');
+
+        function loadQuestion() {
+            const question = quizData[currentQuestion];
+            
+            quizElement.innerHTML = `
+                <div class="question">
+                    <h3>VETOR CORROMPTO #${currentQuestion + 1}</h3>
+                    <p>${question.question}</p>
+                </div>
+                <div class="options">
+                    ${question.options.map((option, index) => `
+                        <div class="option" data-index="${index}">${option}</div>
+                    `).join('')}
+                </div>
+            `;
+            
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', () => {
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.style.backgroundColor = '';
+                        opt.style.color = '';
+                    });
+                    
+                    option.style.backgroundColor = '#00ff41';
+                    option.style.color = '#0a0a0a';
+                    selectedOption = parseInt(option.getAttribute('data-index'));
+                });
+            });
+            
+            submitButton.style.display = 'inline-block';
+            nextButton.style.display = 'none';
+            resultElement.style.display = 'none';
+        }
+
+        function showResult(isCorrect, explanation) {
+            resultElement.style.display = 'block';
+            resultElement.className = 'result ' + (isCorrect ? 'correct' : 'incorrect');
+            
+            if (isCorrect) {
+                resultElement.innerHTML = `
+                    <p class="success">> CÓDIGO VERIFICADO: VETOR ESTÁVEL</p>
+                    <p>${explanation}</p>
+                    <p class="typewriter">Acessando próximo vetor...</p>
+                `;
+                score++;
+            } else {
+                resultElement.innerHTML = `
+                    <p class="error">> ERRO: VETOR INSTÁVEL DETECTADO</p>
+                    <p>${explanation}</p>
+                    <p class="typewriter">Reiniciando análise...</p>
+                `;
+                
+                // Glitch effect on error
+                document.body.style.animation = 'none';
+                setTimeout(() => {
+                    document.body.style.animation = 'glitch 0.3s linear';
+                }, 10);
+            }
+            
+            submitButton.style.display = 'none';
+            nextButton.style.display = 'inline-block';
+        }
+
+        submitButton.addEventListener('click', () => {
+            if (selectedOption === null) {
+                resultElement.style.display = 'block';
+                resultElement.className = 'result incorrect';
+                resultElement.innerHTML = '<p class="error">> ERRO: NENHUM VETOR SELECIONADO</p>';
+                return;
+            }
+            
+            const isCorrect = selectedOption === quizData[currentQuestion].answer;
+            showResult(isCorrect, quizData[currentQuestion].explanation);
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentQuestion++;
+            
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                const accuracy = Math.round((score / quizData.length) * 100);
+                
+                quizElement.innerHTML = `
+                    <div class="terminal-output">
+                        <p class="system">> ANÁLISE DE VETORES COMPLETA</p>
+                        <p class="success">> ${score} de ${quizData.length} vetores desfragmentados</p>
+                        <p class="success">> EFICIÊNCIA: ${accuracy}%</p>
+                        <p>${accuracy >= 80 ? '> SISTEMA ESTÁVEL: Nenhum bug crítico detectado' : '> AVISO: Falhas detectadas no sistema'}</p>
+                        <p class="typewriter">Transmitindo dados para a base...</p>
+                    </div>
+                `;
+                
+                submitButton.style.display = 'none';
+                nextButton.style.display = 'none';
+                
+                // Typewriter effect for terminal text
+                const elements = document.querySelectorAll('.typewriter');
+                elements.forEach(el => {
+                    el.style.animation = 'none';
+                    setTimeout(() => {
+                        el.style.animation = 'blink 1s step-end infinite';
+                    }, 10);
+                });
+            }
+            
+            selectedOption = null;
+        });
+
+        // Initial load
+        loadQuestion();
+    </script>
+</body>
+</html>
+
+
+
+
